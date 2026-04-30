@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriggerSense | Game Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF7; --ink:#111; --accent:#2D5016; --line:#dcdcd4; --muted:#444; --danger:#a02020; }
+    * { box-sizing:border-box; } body { margin:0; font-family:"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    h1,h2,h3 { font-family:"Playfair Display",serif; margin:0; line-height:1.2; }
+    .wrap { width:min(1100px, calc(100% - 2rem)); margin:0 auto; }
+    .navbar { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:20; } .nav-inner { min-height:70px; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .brand { text-decoration:none; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
+    .links { list-style:none; display:flex; gap:.35rem; margin:0; padding:0; flex-wrap:wrap; justify-content:flex-end; }
+    .links a { text-decoration:none; color:var(--ink); border:1px solid transparent; padding:.45rem .6rem; text-transform:uppercase; letter-spacing:.06em; font-size:.76rem; }
+    .links a:hover,.links a.active { border-color:var(--ink); }
+    main { padding:clamp(2.2rem,6vw,4rem) 0; }
+    .kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font-weight:700; font-size:.7rem; margin:0 0 .8rem; }
+    .pick { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:1rem 0 1.2rem; }
+    .mode-btn { border:1px solid var(--ink); background:#fff; padding:1rem; text-align:left; cursor:pointer; }
+    .mode-btn.active { border-color:var(--accent); background:#eef3e9; }
+    .game-panel { border:1px solid var(--ink); padding:1rem; display:none; }
+    .game-panel.show { display:block; animation:rise .25s ease both; }
+    .meta { color:var(--muted); font-size:.9rem; margin:.5rem 0 .9rem; }
+    .food-name { font-size:2rem; margin:1rem 0; text-transform:capitalize; min-height:2.6rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .btn { border:1px solid var(--ink); padding:.68rem .9rem; background:#fff; cursor:pointer; text-transform:uppercase; letter-spacing:.08em; font-size:.74rem; font-weight:700; }
+    .btn.red { border-color:var(--danger); color:var(--danger); } .btn.green { border-color:var(--accent); color:var(--accent); }
+    .feedback { min-height:1.4rem; margin-top:.8rem; font-weight:600; } .ok { color:var(--accent); } .bad { color:var(--danger); }
+    .wrong-list { margin-top:1rem; border-top:1px solid var(--line); padding-top:.7rem; }
+    .wrong-item { border:1px solid var(--line); padding:.5rem; margin:.4rem 0; font-size:.92rem; }
+    .arena { margin-top:.7rem; border:1px solid var(--ink); height:380px; position:relative; overflow:hidden; background:#f3f5ef; touch-action:none; }
+    .basket { position:absolute; bottom:10px; width:90px; height:18px; background:var(--accent); left:50%; transform:translateX(-50%); }
+    .food { position:absolute; width:72px; height:32px; border:1px solid var(--ink); display:flex; align-items:center; justify-content:center; background:#fff; font-size:.75rem; text-transform:capitalize; }
+    .food.safe { border-color:var(--accent); } .food.trigger { border-color:var(--danger); color:var(--danger); }
+    .hud { display:flex; gap:1rem; flex-wrap:wrap; margin:.6rem 0; font-size:.9rem; color:var(--muted); }
+    @keyframes rise { from { opacity:0; transform:translateY(7px);} to { opacity:1; transform:none;} }
+    @keyframes pop { 0%{transform:scale(.8);} 60%{transform:scale(1.1);} 100%{transform:scale(1);} }
+    .pop { animation:pop .23s ease; display:inline-block; }
+    @media (max-width:900px){ .pick{grid-template-columns:1fr;} .arena{height:320px;} }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">TriggerSense</a>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tool">TriggerSense Detector</a></li>
+        <li><a href="/why-quit">Why Quit</a></li>
+        <li><a href="/resources">Resources</a></li>
+        <li><a class="active" href="/game">Game</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h1 style="font-size:clamp(2rem,6vw,3.2rem);">Practice cravings with play</h1>
+      <div class="pick">
+        <button class="mode-btn active" id="mode1">Game 1: Trigger or Safe?</button>
+        <button class="mode-btn" id="mode2">Game 2: Trigger Catcher</button>
+      </div>
+
+      <section class="game-panel show" id="quiz-panel">
+        <h2>Trigger or Safe?</h2>
+        <p class="meta">Use keyboard: <strong>Left Arrow</strong> = Trigger, <strong>Right Arrow</strong> = Safe</p>
+        <p id="quiz-score">Round 1 / 10 · Score 0</p>
+        <div class="food-name" id="quiz-food">Press Start</div>
+        <div class="actions">
+          <button class="btn" id="quiz-start">Start</button>
+          <button class="btn red" id="btn-trigger" style="display:none;">Trigger (←)</button>
+          <button class="btn green" id="btn-safe" style="display:none;">Safe (→)</button>
+        </div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <div class="wrong-list" id="quiz-wrong" style="display:none;"></div>
+      </section>
+
+      <section class="game-panel" id="catch-panel">
+        <h2>Trigger Catcher</h2>
+        <p class="meta">Move basket with arrow keys or tap left/right side of arena. Catch safe foods, dodge trigger foods.</p>
+        <div class="hud">
+          <div>Score: <span id="catch-score">0</span></div>
+          <div>Lives: <span id="catch-lives">3</span></div>
+        </div>
+        <div class="actions"><button class="btn" id="catch-start">Start Catcher</button></div>
+        <div class="arena" id="arena">
+          <div class="basket" id="basket"></div>
+        </div>
+        <p class="feedback" id="catch-feedback"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var mode1 = document.getElementById("mode1");
+      var mode2 = document.getElementById("mode2");
+      var quizPanel = document.getElementById("quiz-panel");
+      var catchPanel = document.getElementById("catch-panel");
+      mode1.onclick = function () { mode1.classList.add("active"); mode2.classList.remove("active"); quizPanel.classList.add("show"); catchPanel.classList.remove("show"); };
+      mode2.onclick = function () { mode2.classList.add("active"); mode1.classList.remove("active"); catchPanel.classList.add("show"); quizPanel.classList.remove("show"); };
+
+      // Game 1
+      var pool = [
+        { name:"coffee", type:"trigger", why:"Caffeine commonly cues smoking." },
+        { name:"alcohol", type:"trigger", why:"Strong relapse-linked cue." },
+        { name:"cola", type:"trigger", why:"Caffeinated routine cue." },
+        { name:"pizza", type:"trigger", why:"Post-meal smoking association." },
+        { name:"fried chicken", type:"trigger", why:"Heavy meal ritual cue." },
+        { name:"milk", type:"safe", why:"Often reported to make smoke taste worse." },
+        { name:"apple", type:"safe", why:"Fruit tends to be lower trigger." },
+        { name:"carrots", type:"safe", why:"Vegetables can reduce urge focus." },
+        { name:"salad", type:"safe", why:"Low cue pattern for many quitters." },
+        { name:"grilled fish", type:"safe", why:"Neutral, non-caffeine pattern." },
+        { name:"boba tea", type:"trigger", why:"Caffeine plus sugar cue." },
+        { name:"beer", type:"trigger", why:"Alcohol disinhibition effect." }
+      ];
+      var r = 0, s = 0, picks = [], wrong = [], current = null, runningQuiz = false;
+      var qFood = document.getElementById("quiz-food"), qScore = document.getElementById("quiz-score"), qFeedback = document.getElementById("quiz-feedback"), qWrong = document.getElementById("quiz-wrong");
+      var start = document.getElementById("quiz-start"), bT = document.getElementById("btn-trigger"), bS = document.getElementById("btn-safe");
+      function shuffle(a){ return a.slice().sort(function(){ return Math.random() - 0.5; }); }
+      function nextQ(){
+        if (r >= 10){ finishQ(); return; }
+        current = picks[r];
+        qFood.innerHTML = "<span class='pop'>" + current.name + "</span>";
+        qScore.textContent = "Round " + (r + 1) + " / 10 · Score " + s;
+        qFeedback.textContent = "";
+      }
+      function answer(kind){
+        if (!runningQuiz || !current) return;
+        var ok = kind === current.type;
+        if (ok){ s += 1; qFeedback.className = "feedback ok"; qFeedback.textContent = "Correct. " + current.why; }
+        else { wrong.push(current); qFeedback.className = "feedback bad"; qFeedback.textContent = "Oops. " + current.why; }
+        r += 1;
+        setTimeout(nextQ, 650);
+      }
+      function finishQ(){
+        runningQuiz = false;
+        qFood.textContent = "Final Score: " + s + " / 10";
+        qScore.textContent = "Game complete";
+        qFeedback.className = "feedback";
+        qFeedback.textContent = s >= 8 ? "Excellent cue awareness." : "Great effort. Replay to sharpen instincts.";
+        bT.style.display = "none"; bS.style.display = "none"; start.style.display = "inline-block"; start.textContent = "Play Again";
+        qWrong.style.display = "block"; qWrong.innerHTML = "<h3 style='margin:0 0 .6rem;font-size:1.1rem;'>What you missed</h3>";
+        if (!wrong.length){ qWrong.innerHTML += "<p>Perfect round.</p>"; return; }
+        wrong.forEach(function (w) { var d = document.createElement("div"); d.className = "wrong-item"; d.textContent = w.name + " → " + w.type.toUpperCase() + " (" + w.why + ")"; qWrong.appendChild(d); });
+      }
+      start.onclick = function(){
+        picks = shuffle(pool).slice(0,10); r = 0; s = 0; wrong = []; runningQuiz = true;
+        start.style.display = "none"; bT.style.display = "inline-block"; bS.style.display = "inline-block"; qWrong.style.display = "none";
+        nextQ();
+      };
+      bT.onclick = function(){ answer("trigger"); }; bS.onclick = function(){ answer("safe"); };
+      window.addEventListener("keydown", function(e){
+        if (!runningQuiz || !quizPanel.classList.contains("show")) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); answer("trigger"); }
+        if (e.key === "ArrowRight") { e.preventDefault(); answer("safe"); }
+      });
+
+      // Game 2
+      var arena = document.getElementById("arena"), basket = document.getElementById("basket"), catchStart = document.getElementById("catch-start");
+      var cScore = document.getElementById("catch-score"), cLives = document.getElementById("catch-lives"), cFeedback = document.getElementById("catch-feedback");
+      var bx = 50, lives = 3, score = 0, runningCatch = false, foods = [], lastSpawn = 0, raf = null;
+      var names = [
+        { name:"apple", safe:true }, { name:"milk", safe:true }, { name:"salad", safe:true }, { name:"carrot", safe:true },
+        { name:"coffee", safe:false }, { name:"beer", safe:false }, { name:"cola", safe:false }, { name:"pizza", safe:false }
+      ];
+      function setBasket() { basket.style.left = bx + "%"; }
+      function spawnFood() {
+        var pick = names[Math.floor(Math.random()*names.length)];
+        var el = document.createElement("div");
+        el.className = "food " + (pick.safe ? "safe" : "trigger");
+        el.textContent = pick.name;
+        var x = Math.random() * 88;
+        el.style.left = x + "%";
+        el.style.top = "-35px";
+        arena.appendChild(el);
+        foods.push({ el:el, x:x, y:-35, safe:pick.safe, speed:2 + Math.random()*1.8 });
+      }
+      function updateCatch(ts) {
+        if (!runningCatch) return;
+        if (!lastSpawn || ts - lastSpawn > 900) { spawnFood(); lastSpawn = ts; }
+        var arenaRect = arena.getBoundingClientRect();
+        var basketRect = basket.getBoundingClientRect();
+        for (var i = foods.length - 1; i >= 0; i--) {
+          var f = foods[i];
+          f.y += f.speed;
+          f.el.style.top = f.y + "px";
+          var r = f.el.getBoundingClientRect();
+          var caught = r.bottom >= basketRect.top && r.left < basketRect.right && r.right > basketRect.left && r.top < basketRect.bottom + 25;
+          if (caught) {
+            if (f.safe) { score += 10; cFeedback.className = "feedback ok"; cFeedback.textContent = "Nice catch!"; }
+            else { lives -= 1; cFeedback.className = "feedback bad"; cFeedback.textContent = "Trigger hit!"; }
+            cScore.textContent = String(score); cLives.textContent = String(lives);
+            f.el.remove(); foods.splice(i, 1);
+            continue;
+          }
+          if (f.y > arena.clientHeight + 40) {
+            if (f.safe) { lives -= 1; cFeedback.className = "feedback bad"; cFeedback.textContent = "Missed a safe food."; cLives.textContent = String(lives); }
+            f.el.remove(); foods.splice(i, 1);
+          }
+        }
+        if (lives <= 0) {
+          runningCatch = false;
+          cFeedback.className = "feedback bad";
+          cFeedback.textContent = "Game Over. Final score: " + score;
+          catchStart.textContent = "Play Again";
+          catchStart.style.display = "inline-block";
+          foods.forEach(function (f) { f.el.remove(); });
+          foods = [];
+          return;
+        }
+        raf = requestAnimationFrame(updateCatch);
+      }
+      function moveBasket(delta){ bx = Math.max(5, Math.min(95, bx + delta)); setBasket(); }
+      window.addEventListener("keydown", function(e){
+        if (!runningCatch || !catchPanel.classList.contains("show")) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); moveBasket(-4); }
+        if (e.key === "ArrowRight") { e.preventDefault(); moveBasket(4); }
+      });
+      arena.addEventListener("click", function(e){
+        if (!runningCatch) return;
+        var rect = arena.getBoundingClientRect();
+        if (e.clientX < rect.left + rect.width / 2) moveBasket(-8);
+        else moveBasket(8);
+      });
+      catchStart.onclick = function(){
+        lives = 3; score = 0; runningCatch = true; foods.forEach(function(f){f.el.remove();}); foods = []; bx = 50; setBasket();
+        cScore.textContent = "0"; cLives.textContent = "3"; cFeedback.textContent = "";
+        catchStart.style.display = "none"; lastSpawn = 0;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(updateCatch);
+      };
+      setBasket();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriggerSense | Why Quit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF7; --ink:#111; --accent:#2D5016; --line:#dcdcd4; --muted:#444; }
+    * { box-sizing:border-box; } body { margin:0; font-family:"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    h1,h2,h3 { font-family:"Playfair Display",serif; margin:0; line-height:1.2; } .wrap { width:min(1100px, calc(100% - 2rem)); margin:0 auto; }
+    .navbar { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:20; } .nav-inner { min-height:70px; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .brand { text-decoration:none; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
+    .links { list-style:none; display:flex; gap:.35rem; margin:0; padding:0; flex-wrap:wrap; justify-content:flex-end; }
+    .links a { text-decoration:none; color:var(--ink); border:1px solid transparent; padding:.45rem .6rem; text-transform:uppercase; letter-spacing:.06em; font-size:.76rem; }
+    .links a:hover,.links a.active { border-color:var(--ink); }
+    main { padding:clamp(2.5rem,7vw,5rem) 0; } .kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font-weight:700; font-size:.7rem; margin:0 0 .8rem; }
+    h1 { font-size:clamp(2rem,6vw,3.2rem); margin-bottom:1rem; } .lead { max-width:62ch; color:var(--muted); margin-bottom:1.4rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-bottom:1.5rem; }
+    .stat { border:1px solid var(--line); padding:.9rem; } .stat strong { display:block; color:var(--accent); font-size:1.6rem; font-family:"Playfair Display",serif; }
+    .timeline { border-left:2px solid var(--accent); margin:.3rem 0 0 .45rem; padding-left:1.1rem; }
+    .event { border:1px solid var(--line); padding:.9rem; margin:0 0 .9rem; position:relative; } .event::before { content:""; width:.58rem; height:.58rem; background:var(--accent); position:absolute; left:-1.47rem; top:1rem; }
+    .event h3 { font-size:1.2rem; margin-bottom:.35rem; } .event p { margin:0; color:var(--muted); }
+    @media (max-width:900px){ .stats{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">TriggerSense</a>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tool">TriggerSense Detector</a></li>
+        <li><a class="active" href="/why-quit">Why Quit</a></li>
+        <li><a href="/resources">Resources</a></li>
+        <li><a href="/game">Game</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h1>You start recovering the moment you quit</h1>
+      <p class="lead">Quitting is hard because nicotine changes reward circuits. But your body still responds fast when you stop. You don't need perfection, but rather persistence and motivation.</p>
+      <div class="stats">
+        <article class="stat"><strong>8M+</strong>Global deaths each year from tobacco exposure (WHO).</article>
+        <article class="stat"><strong>16M+</strong>Americans live with smoking-related disease (CDC).</article>
+        <article class="stat"><strong>~50%</strong>Long-term smokers can die from tobacco-related causes.</article>
+      </div>
+      <h2 style="font-size:2rem; margin:0 0 1rem;">Quit timeline</h2>
+      <div class="timeline">
+        <article class="event"><h3>20 minutes</h3><p>Heart rate and blood pressure begin to drop.</p></article>
+        <article class="event"><h3>8 hours</h3><p>Blood carbon monoxide falls and oxygen rises toward normal levels.</p></article>
+        <article class="event"><h3>24 hours</h3><p>Risk of heart attack starts to decline; nicotine withdrawal peaks for many people.</p></article>
+        <article class="event"><h3>1 week</h3><p>Cravings are still present, but shorter and easier to predict.</p></article>
+        <article class="event"><h3>1 month</h3><p>Circulation improves and breathing can feel easier.</p></article>
+        <article class="event"><h3>1 year</h3><p>Coronary heart disease risk is about half that of someone who still smokes.</p></article>
+        <article class="event"><h3>10 years</h3><p>Lung cancer risk drops substantially compared with continued smoking.</p></article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

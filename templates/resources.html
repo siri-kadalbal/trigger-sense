@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriggerSense | Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF7; --ink:#111; --accent:#2D5016; --line:#dcdcd4; --muted:#444; }
+    * { box-sizing:border-box; } body { margin:0; font-family:"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    h1,h2,h3 { font-family:"Playfair Display",serif; margin:0; line-height:1.2; } .wrap { width:min(1100px, calc(100% - 2rem)); margin:0 auto; }
+    .navbar { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:20; } .nav-inner { min-height:70px; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .brand { text-decoration:none; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
+    .links { list-style:none; display:flex; gap:.35rem; margin:0; padding:0; flex-wrap:wrap; justify-content:flex-end; }
+    .links a { text-decoration:none; color:var(--ink); border:1px solid transparent; padding:.45rem .6rem; text-transform:uppercase; letter-spacing:.06em; font-size:.76rem; }
+    .links a:hover,.links a.active { border-color:var(--ink); }
+    main { padding:clamp(2.5rem,7vw,5rem) 0; } .kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font-weight:700; font-size:.7rem; margin:0 0 .8rem; }
+    h1 { font-size:clamp(2rem,6vw,3.2rem); margin-bottom:1rem; } .lead { max-width:62ch; color:var(--muted); margin-bottom:1.8rem; }
+    section { margin:2rem 0 0; } h2 { font-size:1.7rem; margin-bottom:.8rem; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+    .card { border:1px solid var(--line); padding:1rem; display:flex; flex-direction:column; }
+    .card p { margin:.55rem 0 1rem; color:var(--muted); flex:1; }
+    .btn { text-decoration:none; border:1px solid var(--accent); color:var(--accent); padding:.55rem .8rem; text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; align-self:flex-start; }
+    .btn:hover { background:var(--accent); color:#fff; }
+    @media (max-width:980px){ .cards{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">TriggerSense</a>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tool">TriggerSense Detector</a></li>
+        <li><a href="/why-quit">Why Quit</a></li>
+        <li><a class="active" href="/resources">Resources</a></li>
+        <li><a href="/game">Game</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Quit resources directory</h1>
+      <p class="lead">Use professional support with your personal plan.</p>
+
+      <section>
+        <h2>Hotlines</h2>
+        <div class="cards">
+          <article class="card"><h3>1-800-QUIT-NOW</h3><p>Free U.S. quitline with trained coaches and referral to your state program.</p><a class="btn" href="https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quitline/index.html" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>NHS Stop Smoking Services</h3><p>UK local advisors, behavior support, and medication guidance.</p><a class="btn" href="https://www.nhs.uk/live-well/quit-smoking/" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>Local Cessation Clinics</h3><p>Community and hospital programs offering groups and one-to-one counseling.</p><a class="btn" href="https://www.lung.org/quit-smoking" target="_blank" rel="noopener">Find</a></article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Websites</h2>
+        <div class="cards">
+          <article class="card"><h3>Smokefree.gov</h3><p>Evidence-based quitting plans, tools, and text support programs.</p><a class="btn" href="https://smokefree.gov/" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>CDC Quit Smoking</h3><p>Health effects, treatment information, and practical quit guidance.</p><a class="btn" href="https://www.cdc.gov/tobacco/quit_smoking/index.htm" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>NHS Quit Smoking</h3><p>Practical UK guidance and step-by-step quit resources.</p><a class="btn" href="https://www.nhs.uk/better-health/quit-smoking/" target="_blank" rel="noopener">Open</a></article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tools</h2>
+        <div class="cards">
+          <article class="card"><h3>NicoDerm</h3><p>Nicotine patch product info with step-down support options.</p><a class="btn" href="https://www.nicodermcq.com/" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>Nicorette</h3><p>Gum and lozenge options for targeted craving management.</p><a class="btn" href="https://www.nicorette.com/" target="_blank" rel="noopener">Open</a></article>
+          <article class="card"><h3>Medication Guide</h3><p>Overview of NRT, varenicline, and bupropion via Smokefree guidance.</p><a class="btn" href="https://smokefree.gov/challenges-when-quitting/medications-that-can-help-you-quit" target="_blank" rel="noopener">Open</a></article>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
